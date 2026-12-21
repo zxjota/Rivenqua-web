@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Rivenqua</title>
+<style>
+  :root {
+    --bg: #07090d;
+    --surface: rgba(255, 255, 255, 0.035);
+    --border: rgba(120, 200, 255, 0.16);
+    --text: #e8eef7;
+    --muted: #93a3b8;
+    --accent: #4fd1ff;
+    --accent2: #9b6bff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ambient glow */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 620px; height: 620px;
+    background: radial-gradient(circle, rgba(79, 209, 255, 0.35), transparent 70%);
+    top: -220px; left: -180px;
+  }
+  body::after {
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, rgba(155, 107, 255, 0.32), transparent 70%);
+    bottom: -240px; right: -160px;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 24px 96px;
+  }
+
+  /* Header */
+  header { margin-bottom: 56px; }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 18px rgba(79, 209, 255, 0.85);
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.65; }
+  }
+
+  h1 {
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(110deg, #ffffff 20%, var(--accent) 55%, var(--accent2) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .chip {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+  }
+
+  .lede {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 640px;
+    margin-top: 22px;
+  }
+
+  /* Cards */
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 32px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  section:hover {
+    border-color: rgba(79, 209, 255, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 46px -22px rgba(79, 209, 255, 0.45);
+  }
+
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  h2 .num {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    opacity: 0.9;
+  }
+
+  p { color: #cbd6e4; margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    list-style: none;
+    margin: 6px 0 12px;
+  }
+
+  li {
+    color: #cbd6e4;
+    padding-left: 22px;
+    position: relative;
+    margin-bottom: 9px;
+  }
+
+  li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 11px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  }
+
+  strong { color: #ffffff; font-weight: 650; }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(79, 209, 255, 0.35);
+    transition: border-color 0.2s ease, color 0.2s ease;
+    word-break: break-word;
+  }
+
+  a:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .contact {
+    background: linear-gradient(135deg, rgba(79, 209, 255, 0.09), rgba(155, 107, 255, 0.09));
+    border-color: rgba(79, 209, 255, 0.34);
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 48px 18px 64px; }
+    section { padding: 24px 20px; border-radius: 15px; }
+    h2 { font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="dot"></span> Rivenqua</div>
+    <h1>Privacy Policy</h1>
+    <p class="lede">
+      This Privacy Policy explains how Rivenqua collects, uses, and protects your information when you use our app and services.
+    </p>
+    <div class="meta">
+      <span class="chip">Effective Date: December 21, 2026</span>
+      <span class="chip">Last Updated: December 21, 2026</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span> Overview</h2>
+    <p>
+      Rivenqua ("we," "us," or "our") is committed to protecting your privacy. This policy describes the types of information we collect, how we use it, who we share it with, and the choices you have. By using Rivenqua, you agree to the practices described here.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> Information We Collect</h2>
+    <p>We collect only what we need to operate and improve Rivenqua.</p>
+    <ul>
+      <li><strong>Information you provide:</strong> account details such as your name, email address, and any content you submit through the app.</li>
+      <li><strong>Usage data:</strong> features you interact with, session duration, and general activity patterns.</li>
+      <li><strong>Device information:</strong> device type, operating system, browser, language, and approximate region.</li>
+      <li><strong>Technical logs:</strong> IP address, error reports, and diagnostic data used to keep the service stable and secure.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span> How We Use Your Information</h2>
+    <ul>
+      <li>Provide, maintain, and operate Rivenqua.</li>
+      <li>Personalize your experience and remember your preferences.</li>
+      <li>Respond to support requests and communicate important updates.</li>
+      <li>Monitor performance, diagnose issues, and prevent abuse or fraud.</li>
+      <li>Comply with applicable legal obligations.</li>
+    </ul>
+    <p>We do not sell your personal information.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Cookies and Similar Technologies</h2>
+    <p>
+      Rivenqua may use cookies and similar technologies to keep you signed in, remember settings, and understand how the app is used. You can control cookies through your browser settings, though disabling them may affect certain features.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Sharing Your Information</h2>
+    <p>We share information only in limited circumstances:</p>
+    <ul>
+      <li><strong>Service providers:</strong> trusted vendors that help us host, analyze, and support the service, bound by confidentiality obligations.</li>
+      <li><strong>Legal requirements:</strong> when required by law, regulation, or valid legal process.</li>
+      <li><strong>Protection:</strong> when necessary to protect the rights, safety, or property of Rivenqua, our users, or the public.</li>
+      <li><strong>Business transfers:</strong> in connection with a merger, acquisition, or sale of assets, subject to this policy.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Data Retention</h2>
+    <p>
+      We retain personal information only as long as needed for the purposes described in this policy, or as required by law. When data is no longer needed, we delete it or anonymize it.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> Security</h2>
+    <p>
+      We use reasonable technical and organizational measures to protect your information, including encryption in transit and access controls. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> Your Rights and Choices</h2>
+    <p>Depending on where you live, you may have the right to:</p>
+    <ul>
+      <li>Access the personal information we hold about you.</li>
+      <li>Request correction of inaccurate information.</li>
+      <li>Request deletion of your information.</li>
+      <li>Object to or restrict certain processing.</li>
+      <li>Request a portable copy of your data.</li>
+    </ul>
+    <p>
+      To exercise these rights, contact us at <a href="mailto:kyjuhaproh@gmail.com">kyjuhaproh@gmail.com</a>. We will respond within the timeframe required by applicable law.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span> Children's Privacy</h2>
+    <p>
+      Rivenqua is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will take appropriate steps to remove it.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">10</span> International Transfers</h2>
+    <p>
+      Your information may be processed in countries other than your own. Where required, we implement appropriate safeguards to ensure your data receives an adequate level of protection.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">11</span> Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. When we make material changes, we will notify you through the app or by other reasonable means. The "Last Updated" date at the top reflects the most recent revision.
+    </p>
+  </section>
+
+  <section class="contact">
+    <h2><span class="num">12</span> Contact Us</h2>
+    <p>
+      If you have questions or concerns about this Privacy Policy or how your information is handled, reach out to us:
+    </p>
+    <p>
+      Email: <a href="mailto:kyjuhaproh@gmail.com">kyjuhaproh@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    <span>© 2026 Rivenqua. All rights reserved.</span>
+    <span>Privacy Policy · US English</span>
+  </footer>
+
+</div>
+</body>
+</html>
